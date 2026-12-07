@@ -1,0 +1,9 @@
+local/
+work/
+data/
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.slx.r20*
+~$*
