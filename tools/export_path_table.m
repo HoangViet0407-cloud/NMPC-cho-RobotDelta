@@ -1,5 +1,5 @@
 function export_path_table()
-%EXPORT_PATH_TABLE  Sinh firmware/Encoder_TXS/tests/path_table.h (file sinh tu dong, khong sua tay).
+%EXPORT_PATH_TABLE  Sinh firmware/Firmware NMPC cho Robot Delta/tests/path_table.h (file sinh tu dong, khong sua tay).
 %   Tham chieu cua cac quy dao mo phong (lib/RobotDelta_Traj.m, mode 1 duong tron va mode 2 gap-dat voi
 %   Traj.cycles = 2, mode 5 ve chu UET quanh Traj.draw_origin, mode 6 gap-dat hai diem tu nhap (lenh q4) voi
 %   cap diem thu pickSample ben duoi, 2 chu ky; mode 7 luoi cham hieu chuan (lenh q5) quanh Traj.calib_origin)
@@ -7,7 +7,7 @@ function export_path_table()
 %   deg/s^2, thu tu chan CAD] tu RobotDelta_IKd (sai phan trung tam, h = 1e-4 s, so thuc kep).
 %   nmpc_test.cpp so DeltaNMPC::pathPoint + jointReference (dao ham chinh xac, so thuc don) voi bang nay.
 %   Chay lai khi doi quy dao trong RobotDelta_Traj.m, Traj hoac Draw trong params/RobotDelta_Params.m.
-dest = fullfile(rd_root(), 'firmware', 'Encoder_TXS', 'tests');
+dest = fullfile(rd_root(), 'firmware', 'Firmware NMPC cho Robot Delta', 'tests');
 if ~isfolder(dest)
     disp('export_path_table: khong co thu muc firmware (goi chi gom mo phong) -> bo qua.'); return;
 end

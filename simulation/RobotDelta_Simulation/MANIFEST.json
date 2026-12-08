@@ -21,8 +21,8 @@
       "sha256": "604b9ab55e0cdca83017cbffa555cb1e6e28c4cfe9c9f83b864a4b4f02469374"
     },
     "README.md": {
-      "bytes": 13171,
-      "sha256": "ffe7f9b84c40abc9c75ef4282b545128159f6905ad469bd797757b600ad3ed13"
+      "bytes": 13189,
+      "sha256": "b86bb8f1dad660cdcd903e7938b53f8dddbf26f52ea0cc7a3b612d78299bd993"
     },
     "START_HERE.m": {
       "bytes": 1296,
@@ -129,12 +129,12 @@
       "sha256": "7e381f2dfce89b2ea9ef9870feb08305555a03b496ccd679463c37b00074e604"
     },
     "experiments/tests/test_draw_simscape.m": {
-      "bytes": 2399,
-      "sha256": "3dc0d836d4ba4286d29d00a05f23411c97a4502c050a4ca1a7c0f1cb13191446"
+      "bytes": 2417,
+      "sha256": "4759ea4937011a513df8dae3d31c9fe8d91bbf53eb0d8686d54a2fb2b66bc763"
     },
     "experiments/tests/test_firmware_match.m": {
-      "bytes": 11237,
-      "sha256": "6fedf9f4c9c58d32607a31823aa5e22eaefccfec50353f9538fd90d75553a3d1"
+      "bytes": 11273,
+      "sha256": "3a0f9e49e4ed63a4c56c44faa27138fea34f9f51184a65c53cb85cc07fafee5c"
     },
     "experiments/tests/test_joint_travel.m": {
       "bytes": 3121,
@@ -153,16 +153,16 @@
       "sha256": "e029cb356bb29f5afe76656ef5c7cd0b93da7e9291c683c4fd43b8b3b9062bdb"
     },
     "experiments/tests/test_path_simscape.m": {
-      "bytes": 2316,
-      "sha256": "3aa975d5951261f5f4d179db949cd59d6dc64a1e18d774bb78e454f575f7b02b"
+      "bytes": 2334,
+      "sha256": "6d5ba3fd80b38bf3a4f074d278871c0a938ae2cea27488e94b0a1ef9fe3ae8c4"
     },
     "lib/RobotDelta_DotPath.m": {
-      "bytes": 2155,
-      "sha256": "5ca50c4ae17305355ca25519e6b2e14696e77633c2dba3c7ce121ff43123a0a1"
+      "bytes": 2191,
+      "sha256": "6367019351ba184fe3ab9bc2108dd1c0f60f2a11ad3d7386fcf60cd9c31b39c8"
     },
     "lib/RobotDelta_DrawPath.m": {
-      "bytes": 3789,
-      "sha256": "8e34ca610719d389d3db54a657a72cfe6c5ab0982c3e6e0435672ff0ff98c537"
+      "bytes": 3825,
+      "sha256": "bf0cca93688669fb61a21550f09ee5354536610580b15636e7d930c4ae456c0c"
     },
     "lib/RobotDelta_Dyn.m": {
       "bytes": 1821,
@@ -193,8 +193,8 @@
       "sha256": "7dd6e8f73e7db6c4494dc1d118ed98eef85697fa82a706e30d2e5f946f7f276c"
     },
     "lib/RobotDelta_Traj.m": {
-      "bytes": 5848,
-      "sha256": "16cc13512c72fec77e1a45578615ba60d41694265685d6d7f61ef86e219bdc5f"
+      "bytes": 5938,
+      "sha256": "ec7db0b772f42df240a2a2cc12383f750cdaa2ca15b0d4d0b7316de0db1879e7"
     },
     "lib/rd_joint_travel_limits.m": {
       "bytes": 1610,
@@ -261,8 +261,8 @@
       "sha256": "a4e965d0a0df757da962b07dba6d851157c966debc4eaebbece152f177760be5"
     },
     "nmpc/rd_point_prepare.m": {
-      "bytes": 4873,
-      "sha256": "e785a179c57d70a9d9b1a3ab091ba2d5633625e4b51d5c51e7e0ea858a9aea00"
+      "bytes": 4891,
+      "sha256": "9348a6a398523066fcf417ea111ac9d69e8e8b261a611833c2568fc1cf6a24ee"
     },
     "nmpc/rd_workspace_sym.m": {
       "bytes": 1508,
@@ -277,36 +277,36 @@
       "sha256": "c0e556fefb7b03adbcdb42eb68706c3b76fdee53a4c4654a0541f2e4cb26b480"
     },
     "params/RobotDelta_JointTravel.m": {
-      "bytes": 2767,
-      "sha256": "573f8b365812fce81f2baa078a8d5214fcb881d5d75423c4e8be153829f5431d"
+      "bytes": 2803,
+      "sha256": "6ab6c53857b12ef6573019e1ff826bcec7f35aa8fc6e8574c12ef6a2efe0d892"
     },
     "params/RobotDelta_Local_template.m": {
       "bytes": 1048,
       "sha256": "aa2dad1338b71f3cc1c92505adb407a76fd41e1f973c6231d766f946734b575b"
     },
     "params/RobotDelta_Params.m": {
-      "bytes": 11986,
-      "sha256": "2d26dff8336848fc07ecf8789fb142008c797c17e414623b53a46e8da1836c00"
+      "bytes": 12058,
+      "sha256": "2515e8647a0af2d23806d191faa55b6ffd8963773a9293fc8b916173e683c268"
     },
     "params/RobotDelta_Real.m": {
       "bytes": 1471,
       "sha256": "f1fd81eff1078b7e152c16ac165653b8a5d7a19de8ef37359c0420cf6abe0d27"
     },
     "tools/build_RobotDelta_NMPC.m": {
-      "bytes": 11817,
-      "sha256": "b42828adcabe243b4dac1a3f59e654480ac8c214a2b4a9ea5dc63559629f8274"
+      "bytes": 11853,
+      "sha256": "3591f20e849f22d3998df081066f298e530577bf65aa541fc0e108baf42595cf"
     },
     "tools/build_RobotDelta_Sim.m": {
       "bytes": 31269,
       "sha256": "e66c5dbfc7a900eab32b92734f94d679e39cd1ecbb7c9f1c7514735868f4bfe7"
     },
     "tools/export_draw_path.m": {
-      "bytes": 4922,
-      "sha256": "ca468e4b806768e7de91b3263e4e658035e23b06385c9941d6d518a0c10904bb"
+      "bytes": 4958,
+      "sha256": "8b269dc05c179f148cd98bec6aca1504cf5dcd3dab9fa57d1666a63dc58d0c7a"
     },
     "tools/export_path_table.m": {
-      "bytes": 4437,
-      "sha256": "6171e5b00f352d380ba38fcf32ab84d174ff544972658f325608e756a25b2958"
+      "bytes": 4473,
+      "sha256": "beaa9c22b3c1a0c3abcf0b58b6e2217c986de4d680bf7c50312861a2bc42b0b1"
     },
     "tools/rd_acados.m": {
       "bytes": 1503,

@@ -129,7 +129,7 @@ R = nmpc_move_point([-18 -40 -380], 2);    % X/Y/Z theo mm, thời gian theo s (
 R = nmpc_move_point([-18 -40 -400], 2, 'start', [-18 -40 -380]);   % lượt nối tiếp
 ```
 
-Hệ tọa độ robot có Z hướng lên; bàn động ở Z âm. Mặc định giống firmware Encoder_TXS:
+Hệ tọa độ robot có Z hướng lên; bàn động ở Z âm. Mặc định giống firmware Firmware NMPC cho Robot Delta:
 bắt đầu tại HOME ở công tắc hành trình (góc tay 14/14/14°), nội suy bậc 5 trong không gian
 khớp, NMPC lập kế hoạch trên trạng thái lệnh và lệnh tới khớp trễ 1 khung 10 ms. Cách cũ
 (`G.home` + cycloid thẳng) dùng `'start','home','profile','cartesian'`. Mỗi lệnh bắt đầu một lượt

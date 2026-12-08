@@ -6,21 +6,21 @@ function p = RobotDelta_Traj(t, Traj)
 %             1: duong tron ban kinh Traj.radius quanh Traj.centre, 1 vong / Traj.period
 %             2: gap-dat A <-> B (Traj.pA, Traj.pB), nhac Traj.lift, 1 chu ky / Traj.period, bat dau tu
 %                Traj.centre (tu 01/12/2026 tam q1/q2 rieng: z = -420 mm; truoc do dung Traj.home)
-%             Mode 1, 2 voi Traj.cycles huu han (nhu firmware Encoder_TXS, lenh q1/q2 + x<N>):
+%             Mode 1, 2 voi Traj.cycles huu han (nhu firmware Firmware NMPC cho Robot Delta, lenh q1/q2 + x<N>):
 %             duong tron thu ban kinh ve tam trong Traj.t_ramp sau vong cuoi (dai 2*t_ramp +
 %             cycles*period), gap-dat dung yen tai A sau chu ky cuoi (dai t_ramp + cycles*period).
 %             Traj.cycles = Inf (hoac khong co truong nay): chay mai nhu truoc.
 %             3: di lan luot qua cac diem Traj.wp (Nx3): moi doan Traj.wp_T [s],
 %                dung Traj.wp_dwell [s] tai moi diem (bat dau tu Traj.home)
-%             4: di toi MOT diem nhu firmware Encoder_TXS: noi suy bac 5 trong KHONG GIAN KHOP
+%             4: di toi MOT diem nhu firmware Firmware NMPC cho Robot Delta: noi suy bac 5 trong KHONG GIAN KHOP
 %                tu goc Traj.qA den Traj.qB [deg, thu tu chan CAD] trong Traj.joint_T [s];
 %                TCP = FK(q) voi hinh hoc Traj.G (duong TCP khong thang)
-%             5: ve chu UET nhu firmware Encoder_TXS (lenh q3): bang doan Traj.draw_seg
+%             5: ve chu UET nhu firmware Firmware NMPC cho Robot Delta (lenh q3): bang doan Traj.draw_seg
 %                (lib/RobotDelta_DrawPath.m: doan thang / cung, moi doan da thuc bac 5 theo do dai,
 %                dung yen o hai dau) quanh tam Traj.draw_origin; ket thuc dung yen tren tam
-%             7: luoi cham hieu chuan nhu firmware Encoder_TXS (lenh q5, NMPC_CMD v11): bang doan
+%             7: luoi cham hieu chuan nhu firmware Firmware NMPC cho Robot Delta (lenh q5, NMPC_CMD v11): bang doan
 %                Traj.calib_seg (lib/RobotDelta_DotPath.m) quanh Traj.calib_origin, cung cach tinh mode 5
-%             6: gap-dat giua hai diem tu nhap nhu firmware Encoder_TXS (lenh q4, NMPC_CMD v10):
+%             6: gap-dat giua hai diem tu nhap nhu firmware Firmware NMPC cho Robot Delta (lenh q4, NMPC_CMD v10):
 %                Traj.pA, Traj.pB (z co the khac nhau), bat dau ngay tai A (khong vao tu tam), moi chu ky
 %                A -> B -> A trong Traj.period, nhac Traj.lift so voi diem cao hon; dung yen tai A sau
 %                Traj.cycles chu ky. Mode 2 va 6 dung chung nua chu ky: tien do cycloid theo B - A va

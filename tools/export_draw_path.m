@@ -1,5 +1,5 @@
 function txt = export_draw_path(mode, which)
-%EXPORT_DRAW_PATH  Sinh firmware/Encoder_TXS/App/Libs/DrawPath.h va CalibPath.h (file sinh tu dong, khong sua tay).
+%EXPORT_DRAW_PATH  Sinh firmware/Firmware NMPC cho Robot Delta/App/Libs/DrawPath.h va CalibPath.h (file sinh tu dong, khong sua tay).
 %   export_draw_path                       ghi ca hai file: DrawPath.h tu Draw qua RobotDelta_DrawPath,
 %                                          CalibPath.h tu Calib qua RobotDelta_DotPath (params/RobotDelta_Params.m)
 %   txt = export_draw_path('text')         chi tra ve noi dung DrawPath.h (test_firmware_match so voi file dang co)
@@ -13,7 +13,7 @@ if nargin < 2
 end
 if strcmp(which, 'calib'), txt = calib_text(); fname = 'CalibPath.h'; else, txt = draw_text(); fname = 'DrawPath.h'; end
 if strcmp(mode, 'text'), return; end
-dest = fullfile(rd_root(), 'firmware', 'Encoder_TXS', 'App', 'Libs');
+dest = fullfile(rd_root(), 'firmware', 'Firmware NMPC cho Robot Delta', 'App', 'Libs');
 if ~isfolder(dest)
     disp('export_draw_path: khong co thu muc firmware (goi chi gom mo phong) -> bo qua.'); return;
 end

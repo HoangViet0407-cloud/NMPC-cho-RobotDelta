@@ -1,7 +1,7 @@
 function build_RobotDelta_NMPC()
 %BUILD_ROBOTDELTA_NMPC  Tao models/RobotDelta_NMPC.slx: robot Simscape dieu khien bang NMPC (acados).
 %   Sao chep RobotDelta_Sim.slx, thay khoi IK (truyen thang) bang subsystem NMPC, CUNG KIEN TRUC
-%   firmware Encoder_TXS (NMPC_CMD v6, 30/11/2026):
+%   firmware Firmware NMPC cho Robot Delta (NMPC_CMD v6, 30/11/2026):
 %     ChuanBi   (roi rac, Ts) : x0 = trang thai LENH; tham chieu N buoc tu quy dao (IK), di truoc
 %                               Nmpc.ref_lead khung de bu tre phat lenh -> chuyen dong trung r(t);
 %                               sai lech goc do - goc lenh chi de giam sat (khong vao bai toan)
@@ -140,7 +140,7 @@ end
 function c = chuanBiCode()
 c = strjoin({ ...
 'function [x0, yref0, yref, yrefe, tk, xc, Xinit, Uinit, follow] = ChuanBi(t, q_do_lenh, xc_in, Uw, G, Traj, Nmpc)'
-'% Moi chu ky Ts, cung kien truc firmware Encoder_TXS (NMPC_CMD v6):'
+'% Moi chu ky Ts, cung kien truc firmware Firmware NMPC cho Robot Delta (NMPC_CMD v6):'
 '%   x0 = xc = trang thai LENH tai t (noi tiep chu ky truoc). Driver vong kin tu bam vi tri;'
 '%   dua sai lech bam vao x0 tao vong kin kep co tre va da dao dong tren robot (26/11/2026).'
 '%   follow = max |goc do - goc lenh da gui driver| [rad], CHI de giam sat (firmware: 200 CNT).'

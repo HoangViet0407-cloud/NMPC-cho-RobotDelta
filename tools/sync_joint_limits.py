@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "params" / "RobotDelta_JointTravel.m"
-HEADER = ROOT / "firmware" / "Encoder_TXS" / "App" / "Libs" / "ArmTravelLimits.h"
+HEADER = ROOT / "firmware" / "Firmware NMPC cho Robot Delta" / "App" / "Libs" / "ArmTravelLimits.h"
 FIELDS = {  # name -> number of values
     "motor_to_cad": 3, "upper_switch_deg": 3, "table_contact_deg": 3,
     "clearance_deg": 1, "max_span_deg": 1,

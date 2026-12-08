@@ -1,4 +1,4 @@
-# Encoder_TXS — ba timer PWM2 + OPM, ba encoder và HOME
+# Firmware NMPC cho Robot Delta — ba timer PWM2 + OPM, ba encoder và HOME
 
 **THREE_TIMER_OPM v5 — 25/10/2026** (v6 ngày 27/11/2026: chờ DIR 3 ms chỉ sau arm/đổi chiều; v7 ngày 28/11/2026:
 job NMPC phát từng STEP theo lịch thời điểm). NUCLEO-F446RE, driver CZ880, **1600 STEP/vòng động cơ** từ 28/11/2026
@@ -685,7 +685,7 @@ chỉnh 0 của ứng dụng ngay trên mặt đế (tấm bắt động cơ) s�
 
 ### Thử thuật toán và đo thời gian trên bo
 
-1. Dùng bản **Release** của dự án Encoder_TXS, tệp `Release/Encoder_TXS.elf`. Khi nạp, giữ sector cuối dành cho cấu hình CTHT bằng chế độ xóa các sector ứng dụng bị ghi. Mở PuTTY, cổng UART của bo, 115200, 8N1.
+1. Dùng bản **Release** của dự án Firmware NMPC cho Robot Delta, tệp `Release/Firmware_NMPC_cho_Robot_Delta.elf`. Khi nạp, giữ sector cuối dành cho cấu hình CTHT bằng chế độ xóa các sector ứng dụng bị ghi. Mở PuTTY, cổng UART của bo, 115200, 8N1.
 2. Gõ **`v`** khi robot đang đứng yên. Bo tự tạo phản hồi từ mô hình, chạy một lượt đi đến điểm và in kết quả. Lệnh này độc lập với HOME, không arm driver và không gửi xung. Trong lượt thử, `!` và `d` vẫn có tác dụng như ở chế độ thủ công; phím khác bị bỏ qua (từ 30/11/2026 firmware in số phím bị bỏ sau báo cáo).
 3. Gõ **`i`** để xem lại báo cáo. `solve` là thời gian giải trung bình/lớn nhất, đơn vị µs. `sample_to_update` đo từ đầu lần lấy mẫu trong SysTick đến lúc xác nhận lệnh trong firmware, gồm cả phần giải và kiểm tra. Với `BENCH`, mốc cuối là cập nhật lệnh mô phỏng. Với `LIVE`, mốc cuối bao gồm việc giao lệnh cho timer nếu có STEP. Cạnh STEP vật lý và thời điểm driver đáp ứng đến sau mốc này.
 4. Khi lưu log, ghi kèm chế độ, bản build, số lượt cập nhật và ba bộ đếm `solver_over8ms`, `cycle_over10ms`, `missed_slots`. `reduced` đếm lần chọn nghiệm sau khi giảm bước tìm kiếm, `brake` đếm lần chọn dãy giảm tốc. Từ `NMPC_CMD v3` có thêm dòng `Solver budget`: số lần tính mô hình lớn nhất trong một lần giải (41 khi chỉ cần một phương án) và `budget_stops`, số lần giải dừng vì hết 7,5 ms. Một lượt `BENCH` chỉ đo trường hợp tham chiếu và phản hồi tổng hợp của lượt đó.
@@ -869,10 +869,10 @@ Lệnh chạy tay `g` kiểm tra CTHT của các trục đã chọn. Chiều h�
 
 ## 4. Build, nạp và lệnh terminal
 
-1. CubeIDE: chọn project `Encoder_TXS`, Refresh/F5; đóng/mở project nếu IDE chưa nhận file mới.
+1. CubeIDE: chọn project `Firmware NMPC cho Robot Delta`, Refresh/F5; đóng/mở project nếu IDE chưa nhận file mới.
    Không Import thêm nếu project đã tồn tại trong workspace.
-   **Bản gốc duy nhất là thư mục này trong repo** (`RobotDelta/firmware/Encoder_TXS`).
-   Trên máy hiện tại, `C:\Matlab2025\Cubemx\Encoder_TXS` là *directory junction* trỏ vào đây,
+   **Bản gốc duy nhất là thư mục này trong repo** (`RobotDelta/firmware/Firmware NMPC cho Robot Delta`).
+   Trên máy hiện tại, `C:\Matlab2025\Cubemx\Firmware NMPC cho Robot Delta` là *directory junction* trỏ vào đây,
    nên workspace CubeIDE cũ vẫn mở được và mọi chỉnh sửa nằm thẳng trong Git.
    Máy mới: `File → Import → Existing Projects into Workspace`, chọn thư mục này, **không** tick
    *Copy projects into workspace*. `Debug/`, `Release/`, `*.launch` không đưa lên Git.
@@ -1055,7 +1055,7 @@ HOME cập nhật trong tick, không có vòng chờ công tắc/printf/HAL_Dela
 Chỉ một nơi sở hữu callback Update và một nơi sở hữu callback UART.
 Encoder không khóa ngắt; motor/HOME/UART vẫn có vùng tới hạn ngắn.
 
-Đã cập nhật `Encoder_TXS.ioc`, GPIO alternate functions, cấu hình TIM2/4/5,
+Đã cập nhật `Firmware NMPC cho Robot Delta.ioc`, GPIO alternate functions, cấu hình TIM2/4/5,
 NVIC và các IRQ handler. Generate Code lại phải giữ USER CODE, App source/include
 paths và C++17. OPM được App bật lúc setup, không phải ô One Pulse trong CubeMX.
 

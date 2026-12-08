@@ -31,19 +31,19 @@ Traj.lift     = 0.04;                     % [m] mode 2: do cao nhac
 % mode 6 (firmware q4, gap-tha hai diem tu nhap: <A, >B, =T,H) dung chung pA, pB, lift, period nhu tren; test
 % dat gia tri rieng (A, B khac do cao). Gia tri mac dinh = q2 nhung bat dau tai A (khong co t_ramp).
 % mode 1, 2: so vong / chu ky. Inf = chay mai (cac ket qua mo phong cu). Huu han = nhu firmware
-% Encoder_TXS (lenh q1/q2, x<N>): duong tron thu ban kinh ve tam trong t_ramp cuoi, gap-dat dung tai A.
+% Firmware NMPC cho Robot Delta (lenh q1/q2, x<N>): duong tron thu ban kinh ve tam trong t_ramp cuoi, gap-dat dung tai A.
 % Firmware chep tay centre/radius/period/t_ramp/pA/pB/lift (DeltaNMPC.h), test_firmware_match kiem tra.
 Traj.cycles   = Inf;
 Traj.wp       = G.home + [0.05 0 0; -0.05 0 0];   % [m] mode 3: moi hang 1 diem
 Traj.wp_T     = 1.0;                     % [s] mode 3: thoi gian di moi doan
 Traj.wp_dwell = 0.5;                     % [s] mode 3: thoi gian dung tai moi diem
-% mode 4 (giong firmware Encoder_TXS): rd_point_prepare dat qA/qB/joint_T cho tung luot
+% mode 4 (giong firmware Firmware NMPC cho Robot Delta): rd_point_prepare dat qA/qB/joint_T cho tung luot
 Traj.qA       = RobotDelta_IK(G.home, G).';  % [deg] goc khop dau, thu tu chan CAD
 Traj.qB       = Traj.qA;                     % [deg] goc khop dich
 Traj.joint_T  = 2.0;                         % [s] thoi gian di chuyen (firmware: co dinh 2 s)
 Traj.G        = G;                           % hinh hoc cho FK trong RobotDelta_Traj (mode 4)
 
-% --- Ve chu UET (Traj.mode 5, firmware Encoder_TXS lenh q3; lib/RobotDelta_DrawPath.m) ---
+% --- Ve chu UET (Traj.mode 5, firmware Firmware NMPC cho Robot Delta lenh q3; lib/RobotDelta_DrawPath.m) ---
 % Chu dang vien kin, toa do so voi tam dong chu; firmware lay tam = dich @ (z = TCP khi but cham giay).
 % Doi cac so duoi day thi chay lai tools/export_draw_path.m (sinh App/Libs/DrawPath.h) va
 % tools/export_path_table.m; test_firmware_match kiem tra DrawPath.h khop.
@@ -63,7 +63,7 @@ Traj.draw_origin = Draw.origin;
 % (dich @, z = TCP khi but cham giay), cham muc tung diem; anh chup tren giay o li cho sai so vi tri that cua TCP.
 % 5 x 5 buoc 25 mm (+/-50 mm) quanh (0; -8; -420): nghieng khop cau lon nhat ~11,9 deg (gioi han 13; buoc 30 mm
 % cho 14,05 deg o goc luoi), bien goc khop >= ~4,8 deg.
-% firmware/Encoder_TXS/App/Libs/CalibPath.h sinh bang tools/export_draw_path.m (cung DrawPath.h).
+% firmware/Firmware NMPC cho Robot Delta/App/Libs/CalibPath.h sinh bang tools/export_draw_path.m (cung DrawPath.h).
 Calib.n        = 5;                      % so diem moi canh
 Calib.step     = 0.025;                  % [m] khoang cach giua hai diem ke nhau
 Calib.lift     = 0.01;                   % [m] nhac but khi di chuyen giua cac diem

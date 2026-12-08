@@ -160,7 +160,7 @@ static void formatMilli(int64_t value,char out[32]) {
   out[cursor++]=static_cast<char>('0'+fraction%10U); out[cursor]=0;
 }
 void XX_printHelp() {
-  XX_write("\r\nEncoder_TXS THREE_TIMER_OPM v7 + ENC_DIAG v1 + CTHT_3WIRE v1 + GROUP_HOME v4 + NMPC_CMD v14. Boot DISARMED; selected axis=1 after reset.\r\n");
+  XX_write("\r\nFirmware NMPC cho Robot Delta THREE_TIMER_OPM v7 + ENC_DIAG v1 + CTHT_3WIRE v1 + GROUP_HOME v4 + NMPC_CMD v14. Boot DISARMED; selected axis=1 after reset.\r\n");
   XX_write("STEP: TIM2_CH1 PA0 / TIM5_CH2 PA1 / TIM4_CH1 PB6; PWM2 + OPM + Update IRQ; NMPC STEP timed per edge (DWT).\r\n");
   char line[128];
 #if MOTOR_STEPS_PER_REV==1600U

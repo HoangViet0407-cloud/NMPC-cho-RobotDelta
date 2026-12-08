@@ -1,5 +1,5 @@
 function report = test_draw_simscape()
-%TEST_DRAW_SIMSCAPE  Ve bang but tren robot Simscape day du voi NMPC (acados), nhu firmware Encoder_TXS:
+%TEST_DRAW_SIMSCAPE  Ve bang but tren robot Simscape day du voi NMPC (acados), nhu firmware Firmware NMPC cho Robot Delta:
 % chu UET (Traj.mode 5, lenh q3) quanh Draw.origin va luoi cham hieu chuan (Traj.mode 7, lenh q5, NMPC_CMD v11)
 % quanh Calib.origin. TCP bam tham chieu cung thoi diem, dac biet khi but cham giay (z = 0 so voi tam), khong
 % du phong / FAULT, mo-men duoi gioi han, ket thuc dung yen tren tam.

@@ -1,6 +1,6 @@
 %% RobotDelta_JointTravel.m -- NGUON DUY NHAT cho gioi han goc canh tay (MATLAB + firmware)
-% Firmware Encoder_TXS doc cac so nay qua file sinh tu dong
-%   firmware/Encoder_TXS/App/Libs/ArmTravelLimits.h
+% Firmware Firmware NMPC cho Robot Delta doc cac so nay qua file sinh tu dong
+%   firmware/Firmware NMPC cho Robot Delta/App/Libs/ArmTravelLimits.h
 % Sau khi sua file nay:
 %   python tools/sync_joint_limits.py          % sinh lai header firmware
 %   RobotDelta_NMPC_build(true); build_RobotDelta_NMPC   % sinh lai solver mo phong

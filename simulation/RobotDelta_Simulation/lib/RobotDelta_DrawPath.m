@@ -1,5 +1,5 @@
 function S = RobotDelta_DrawPath(D)
-%ROBOTDELTA_DRAWPATH  Bang doan cua che do ve chu (firmware Encoder_TXS lenh q3, Traj.mode 5).
+%ROBOTDELTA_DRAWPATH  Bang doan cua che do ve chu (firmware Firmware NMPC cho Robot Delta lenh q3, Traj.mode 5).
 %   S = RobotDelta_DrawPath(Draw)        (Draw trong params/RobotDelta_Params.m)
 %   Chu "UET" dang vien kin (nhu mau ve chu bang but): moi chu mot duong vien, ha but o goc tren
 %   ben trai, ve het vien roi nhac but, di chuyen voi but nhac sang chu ke tiep.
@@ -14,7 +14,7 @@ function S = RobotDelta_DrawPath(D)
 %   Tren moi doan, tien do theo do dai la da thuc bac 5 b(tau/T): van toc va gia toc bang 0 o hai
 %   dau (dung han tai moi goc chu), toc do dinh 1,875*L/T. T = max(D.t_min, 1,875*L/v) voi
 %   v = D.v_travel khi di ngang voi but nhac, v = D.v_draw khi ve va khi nhac / ha but.
-%   firmware/Encoder_TXS/App/Libs/DrawPath.h sinh tu bang nay bang tools/export_draw_path.m.
+%   firmware/Firmware NMPC cho Robot Delta/App/Libs/DrawPath.h sinh tu bang nay bang tools/export_draw_path.m.
 
 h = D.height; s = D.stroke; zl = D.lift;
 wU = D.width(1); wE = D.width(2); wT = D.width(3);

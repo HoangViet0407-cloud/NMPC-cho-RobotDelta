@@ -1,5 +1,5 @@
 function S = RobotDelta_DotPath(C)
-%ROBOTDELTA_DOTPATH  Bang doan cua luoi cham hieu chuan (firmware Encoder_TXS lenh q5, Traj.mode 7).
+%ROBOTDELTA_DOTPATH  Bang doan cua luoi cham hieu chuan (firmware Firmware NMPC cho Robot Delta lenh q5, Traj.mode 7).
 %   S = RobotDelta_DotPath(Calib)        (Calib trong params/RobotDelta_Params.m)
 %   Luoi C.n x C.n diem cach nhau C.step quanh tam (dich @ cua firmware, z = do cao TCP khi but cham
 %   giay), di theo hang kieu ziczac tu goc tren ben trai (hang 1 trai -> phai, hang 2 phai -> trai...):
@@ -11,7 +11,7 @@ function S = RobotDelta_DotPath(C)
 %     [loai x0 y0 z0 x1 y1 z1 cx cy r phi0 dphi t0 T]
 %   Tien do moi doan theo do dai la da thuc bac 5 b(tau/T) (dung han o hai dau), T = max(C.t_min,
 %   1,875*L/v) voi v = C.v_travel khi di ngang voi but nhac, v = C.v_draw khi ha / nhac but.
-%   firmware/Encoder_TXS/App/Libs/CalibPath.h sinh tu bang nay bang tools/export_draw_path.m.
+%   firmware/Firmware NMPC cho Robot Delta/App/Libs/CalibPath.h sinh tu bang nay bang tools/export_draw_path.m.
 
 assert(C.n >= 2 && C.step > 0 && C.lift > 0 && C.t_dot > 0, 'Calib: thong so luoi cham khong hop le');
 h = (C.n - 1)/2*C.step; zl = C.lift;

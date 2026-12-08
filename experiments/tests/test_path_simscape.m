@@ -1,5 +1,5 @@
 function report = test_path_simscape()
-%TEST_PATH_SIMSCAPE  Duong tron va gap-dat voi so chu ky huu han nhu firmware Encoder_TXS (lenh q1/q2 +
+%TEST_PATH_SIMSCAPE  Duong tron va gap-dat voi so chu ky huu han nhu firmware Firmware NMPC cho Robot Delta (lenh q1/q2 +
 % x<N>, NMPC_CMD v7; tam Traj.centre o z = -420 mm tu v9) va gap-dat giua hai diem tu nhap khac do cao (lenh q4,
 % Traj.mode 6, v10: cap diem cua export_path_table) tren robot Simscape day du voi NMPC (acados): TCP bam
 % tham chieu cung thoi diem,

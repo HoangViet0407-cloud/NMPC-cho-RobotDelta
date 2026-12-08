@@ -12,7 +12,7 @@
 | `models/` | Mô hình Simscape Multibody của cơ cấu và mô hình vòng kín NMPC (sinh bằng tập lệnh trong `tools/`) |
 | `experiments/` | Kịch bản thí nghiệm và các bài kiểm thử MATLAB |
 | `simulation/` | Gói mô phỏng chạy độc lập trên máy khác |
-| `firmware/Encoder_TXS/` | Firmware NUCLEO-F446RE (STM32CubeIDE): HOME, bộ giải NMPC nhúng, phát xung, nhật ký theo khung; kiểm thử trên máy tính trong `tests/` |
+| `firmware/Firmware NMPC cho Robot Delta/` | Firmware NUCLEO-F446RE (STM32CubeIDE): HOME, bộ giải NMPC nhúng, phát xung, nhật ký theo khung; kiểm thử trên máy tính trong `tests/` |
 | `cad/` | Mô hình CAD (STEP) của robot, phần cơ khí nhận lại từ phòng thí nghiệm |
 | `solieu_encoder/` | Số liệu encoder đo thử (một vòng hộp số, hai vòng động cơ theo hai chiều) |
 | `media/` | Ảnh, video mô phỏng và thực nghiệm |
@@ -34,14 +34,14 @@ và chạy `BUILD_NMPC` trên máy nhận. Chi tiết [đóng gói/cập nhật]
 - **STM32 đảm nhiệm giải NMPC**, ước lượng trạng thái từ encoder, tạo tham chiếu/nội suy và phát STEP/DIR. Bo hiện có là **NUCLEO-F446RE**; khả năng đáp ứng bài toán đầy đủ ở 10 ms chưa được đo/chứng minh.
 - **Raspberry Pi 4 xử lý ảnh**, thuộc phần việc khác, ngoài phạm vi đồ án này. Giao diện dự kiến nhận mục tiêu gắp đã quy đổi về hệ tọa độ robot, mã mục tiêu và timestamp; STM32 tự khép kín vòng điều khiển. Có thể dùng điểm mục tiêu đặt trước từ PC để thực nghiệm phần điều khiển độc lập với xử lý ảnh.
 - **Driver CZ880** tiếp tục nhận STEP/DIR và giữ vòng kín động cơ hiện có. Nhánh encoder qua mạch thu/cách ly cấp phản hồi cho STM32; không cần truyền qua Pi để giải NMPC.
-- **MATLAB/Simulink trên PC** tiếp tục dùng để xây dựng mô hình, sinh mã và đối chiếu thuật toán. Firmware `Encoder_TXS` đã có **bộ giải NMPC nhúng tự viết** (Riccati + direct shooting, số thực đơn), là bản **xấp xỉ**, khác SQP-RTI/HPIPM của acados trong mô phỏng; chưa được đối chiếu định lượng với bản MATLAB và chưa chạy trên robot thật.
+- **MATLAB/Simulink trên PC** tiếp tục dùng để xây dựng mô hình, sinh mã và đối chiếu thuật toán. Firmware `Firmware NMPC cho Robot Delta` đã có **bộ giải NMPC nhúng tự viết** (Riccati + direct shooting, số thực đơn), là bản **xấp xỉ**, khác SQP-RTI/HPIPM của acados trong mô phỏng; chưa được đối chiếu định lượng với bản MATLAB và chưa chạy trên robot thật.
 
 Thứ tự triển khai tiếp: tách mã C solver và các hàm mô hình khỏi MEX/S-function → đánh giá RAM/Flash và số học trên F446 → port ước lượng trạng thái/guard → bố trí lịch tính toán cùng timer encoder/STEP → đo thời gian toàn vòng và chất lượng bám. Giữ cấu hình mô phỏng N=20, Ts=10 ms làm mốc so sánh; mọi bản rút gọn phải ghi rõ và được đánh giá lại. Chưa tự động đổi sang TinyMPC hoặc bỏ ràng buộc phi tuyến.
 
-## Firmware STM32 — Encoder_TXS
+## Firmware NMPC cho Robot Delta
 
 Đây là **firmware chính** của dự án. Mã nguồn và hướng dẫn cho NUCLEO-F446RE nằm tại
-[`firmware/Encoder_TXS`](firmware/Encoder_TXS/README.md) (C++17, tổ chức App/Libs, project STM32CubeIDE):
+[`firmware/Firmware NMPC cho Robot Delta`](firmware/Firmware%20NMPC%20cho%20Robot%20Delta/README.md) (C++17, tổ chức App/Libs, project STM32CubeIDE):
 
 - **Encoder:** 3 kênh TIM1 / TIM3 / TIM8, lấy mẫu mỗi 1 ms trong SysTick, snapshot kiểu seqlock không khóa ngắt.
 - **STEP/DIR 3 trục:** TIM2_CH1 (PA0) / TIM5_CH2 (PA1) / TIM4_CH1 (PB6), PWM2 + One-Pulse + ngắt Update (`MultiAxisStep`). Từ 27/11/2026 (`THREE_TIMER_OPM v6`, `NMPC_CMD v2`): lô xung của mỗi khung NMPC được phát ở mốc khung kế tiếp, xong trong 9,5 ms; chờ DIR 3 ms chỉ sau arm hoặc khi đổi chiều. Từ 28/11/2026 (`THREE_TIMER_OPM v7`, `NMPC_CMD v4`, **chưa nạp bo**): mỗi STEP phát **đúng lúc lệnh liên tục đi qua nửa bước** thay vì rải đều, driver đặt **1600 xung/vòng** (DIP SW1 ON, SW2 OFF, SW3 ON, SW4 ON), tối đa 16 kHz, 151 STEP/khung ≈ 337,5°/s.
@@ -50,15 +50,15 @@ Thứ tự triển khai tiếp: tách mã C solver và các hàm mô hình khỏ
 - **NMPC nhúng** (`DeltaNMPC.cpp`, `XX_nmpc.cpp`): N = 20, Ts = 10 ms; lệnh `v` chạy benchmark không phát xung, `@x,y,z` + `y` đi đến điểm sau khi HOME. Hằng số hình học/động lực học được chép tay từ `params/` — khi sinh lại các file đó phải cập nhật firmware. Từ 27/11/2026 (`NMPC_CMD v1`/`v2`): NMPC lập kế hoạch trên **trạng thái lệnh** gửi cho driver vòng kín; encoder dùng để giám sát (sai lệch bám, hành trình), xác nhận đến đích và bù sai lệch tĩnh khi đứng yên. Từ 27/11/2026 mô phỏng `RobotDelta_NMPC` dùng cùng kiến trúc (xem mục NMPC bên dưới). `NMPC_CMD v3` (27/11/2026, **chưa nạp bo**): mỗi mẫu chỉ tính mô hình một lần (41 lần cho một phương án thay vì 60, tối đa 201 thay vì 300, nghiệm không đổi) và lần giải dừng ở ngân sách 7,5 ms với phương án đã kiểm tra hết chân trời.
 - **Giao tiếp:** USART2 qua USB ST-LINK, 115200 8N1, lệnh ASCII một ký tự (xem `?`). Giao thức này **khác** `RobotLink.m`, nên `exp_run(..., 'real')` chưa dùng được với firmware này.
 
-**Mở trong CubeIDE:** `File → Import → Existing Projects into Workspace`, chọn `firmware/Encoder_TXS`,
+**Mở trong CubeIDE:** `File → Import → Existing Projects into Workspace`, chọn `firmware/Firmware NMPC cho Robot Delta`,
 **không** tick *Copy projects into workspace*, để mọi chỉnh sửa nằm thẳng trong repo. Trên máy phát triển
-hiện tại, `C:\Matlab2025\Cubemx\Encoder_TXS` là directory junction trỏ vào thư mục này để workspace cũ vẫn dùng được.
+hiện tại, `C:\Matlab2025\Cubemx\Firmware NMPC cho Robot Delta` là directory junction trỏ vào thư mục này để workspace cũ vẫn dùng được.
 `Debug/`, `Release/` và `*.launch` không đưa lên Git.
 
 Trạng thái: build Debug/Release 0 lỗi, 0 cảnh báo; logic HOME/NMPC có kiểm thử trên PC
 (`tests\run_host_tests.bat`, gồm `nmpc_lag_test` với driver trễ và thời gian giải 5,6 ms như trên bo).
 Trên robot thật (26/11/2026): HOME nhóm chạy được; NMPC LIVE tới `@-18,-40,-380/-390/-400` **rung mạnh và dừng**
-ở 1,82 / 1,31 / 0,27 s. Nguyên nhân và bản sửa 27/11/2026 ở [README firmware](firmware/Encoder_TXS/README.md).
+ở 1,82 / 1,31 / 0,27 s. Nguyên nhân và bản sửa 27/11/2026 ở [README firmware](firmware/Firmware%20NMPC%20cho%20Robot%20Delta/README.md).
 Chạy lại bản `NMPC_CMD v2` ngày 27/11/2026: **4/4 lượt ARRIVED** (HOME → −380 → −400 → −450 → −380 mm), hết rung
 mạnh; còn rung nhẹ ở đoạn tốc độ thấp lúc bắt đầu và gần đích (STEP lượng tử theo khung 10 ms).
 Bản `NMPC_CMD v4` (28/11/2026) sửa nguyên nhân này. Trên PC, độ lệch giữa số STEP đã phát và lệnh giảm từ tối đa
@@ -191,7 +191,7 @@ RobotDelta/
 │   └── rd_root, rd_local, rd_checkenv, rd_addpath   hàm tiện ích
 ├── nmpc/                       NMPC acados (build, mô phỏng, kiểm tra nghiệm, đi đến điểm)
 ├── firmware/
-│   ├── Encoder_TXS/            FIRMWARE CHÍNH: project STM32CubeIDE, 3 trục, HOME, NMPC nhúng
+│   ├── Firmware NMPC cho Robot Delta/            FIRMWARE CHÍNH: project STM32CubeIDE, 3 trục, HOME, NMPC nhúng
 │   └── stm32f446/              nguyên mẫu bare-metal cũ (đọc encoder, console), không phát triển tiếp
 ├── data/                       kết quả: mỗi lần chạy 1 thư mục, không ghi đè
 ├── work/                       cache Simulink (xóa thoải mái)
@@ -294,7 +294,7 @@ Nên chạy chậm trước (`period` dài, không tải), luôn có **nút dừ
 
 ## Nguyên mẫu firmware bare-metal `stm32f446` (15/10/2026, không phát triển tiếp)
 
-> Firmware đang dùng là [`firmware/Encoder_TXS`](#firmware-stm32--encoder_txs). Phần dưới chỉ mô tả nguyên mẫu cũ.
+> Firmware đang dùng là [`firmware/Firmware NMPC cho Robot Delta`](#firmware-nmpc-cho-robot-delta). Phần dưới chỉ mô tả nguyên mẫu cũ.
 
 Nguyên mẫu ở [firmware/stm32f446](firmware/stm32f446/README.md): đọc 3 encoder bằng timer, console USB ST-LINK, UART dành cho giao tiếp ngoài, CRC/heartbeat và thử STEP hữu hạn có lịch bắt đầu. Không có solver.
 
@@ -603,7 +603,7 @@ Các bảng phía trên là kết quả lịch sử trước sửa đổi ngày 
 
 ## Thông tin còn thiếu để hoàn thiện phần robot thật
 
-- Đã chốt STM32 giải NMPC, Pi 4 xử lý ảnh ngoài phạm vi đồ án; bo hiện có NUCLEO-F446RE, driver CZ880 1600 xung/vòng (từ 28/11/2026, trước đó 800), hộp số 1:10, encoder 4000 count x4/vòng động cơ. Firmware `Encoder_TXS` đã có HOME nhóm và NMPC nhúng (bản xấp xỉ). Còn cần: chạy HOME và NMPC LIVE trên cơ cấu thật, đo thời gian thực trên bo, đối chiếu bộ giải nhúng với acados, và chạy thử gắp–đặt (A/B = HOME ∓ 60 mm, −20 mm, nhấc 40 mm) trên robot thật.
+- Đã chốt STM32 giải NMPC, Pi 4 xử lý ảnh ngoài phạm vi đồ án; bo hiện có NUCLEO-F446RE, driver CZ880 1600 xung/vòng (từ 28/11/2026, trước đó 800), hộp số 1:10, encoder 4000 count x4/vòng động cơ. Firmware `Firmware NMPC cho Robot Delta` đã có HOME nhóm và NMPC nhúng (bản xấp xỉ). Còn cần: chạy HOME và NMPC LIVE trên cơ cấu thật, đo thời gian thực trên bo, đối chiếu bộ giải nhúng với acados, và chạy thử gắp–đặt (A/B = HOME ∓ 60 mm, −20 mm, nhấc 40 mm) trên robot thật.
 - Động cơ HS57-64, thân dài 76 mm, hộp số 57PX10 (1:10). **Chưa có datasheet đúng mã.** Đang dùng giá trị điển hình của dòng 57 mm dài 76 mm: mô-men giữ 2,0 N·m, quán tính rôto 4,8·10⁻⁵ kg·m² (quy về cánh tay gần bằng I_b), suy ra `Nmpc.tau_max = Lim.torque` ≈ 8,2 N·m. Cần datasheet hoặc đo thực nghiệm: mô-men giữ, đường mô-men–tốc độ, quán tính rôto.
 - ~~Datasheet bi mắt trâu M6 (góc nghiêng cho phép) → `Lim.tilt_rodend`~~: không có datasheet; ngày 01/12/2026 chốt 13° (góc đo trên STEP `cad/export` là 21,35°, 13° chừa dự phòng cho gờ giữ bi và sai số lắp).
 - Góc tay khi chạm công tắc home → `Real.theta_home` trong `params/RobotDelta_Real.m`.

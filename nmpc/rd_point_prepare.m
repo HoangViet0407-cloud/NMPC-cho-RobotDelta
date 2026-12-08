@@ -1,6 +1,6 @@
 function [Traj, PointMove, check] = rd_point_prepare(target_mm, move_time, options)
 %RD_POINT_PREPARE  Quy dao diem dau -> A, kiem tra TRUOC khi mo phong.
-% Mac dinh GIONG firmware Encoder_TXS (lenh y): bat dau tai HOME o CTHT (goc tay = gioi han tren
+% Mac dinh GIONG firmware Firmware NMPC cho Robot Delta (lenh y): bat dau tai HOME o CTHT (goc tay = gioi han tren
 % Lim.theta(:,1), vd 14/14/14 deg), noi suy bac 5 trong KHONG GIAN KHOP trong move_time (firmware: 2 s).
 % options.start   : 'ctht' (mac dinh) | 'home' (G.home, cach cu) | [x y z] mm (vd diem dich luot truoc)
 % options.profile : 'joint' (mac dinh, nhu firmware) | 'cartesian' (cycloid duong thang, cach cu)

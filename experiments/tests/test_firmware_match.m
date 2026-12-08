@@ -1,11 +1,11 @@
 function report = test_firmware_match()
-%TEST_FIRMWARE_MATCH  Hang so dung chung giua mo phong (params/) va firmware Encoder_TXS phai khop.
+%TEST_FIRMWARE_MATCH  Hang so dung chung giua mo phong (params/) va firmware Firmware NMPC cho Robot Delta phai khop.
 % Doc ma nguon firmware (khong can bo mach): App/systemConfig.h, App/XX_nmpc.cpp, App/Libs/DeltaNMPC.*.
 % Firmware CHEP TAY cac so nay; sinh lai RobotDelta_Geometry (build_RobotDelta_Sim) hoac
 % RobotDelta_DynParams (rd_identdyn), doi trong so/gioi han NMPC... ma quen sua firmware -> test bao lech.
 % Gioi han goc canh tay duoc kiem tra rieng: python tools/sync_joint_limits.py --check
 RobotDelta_Params;
-fw = fullfile(rd_root(),'firmware','Encoder_TXS','App');
+fw = fullfile(rd_root(),'firmware','Firmware NMPC cho Robot Delta','App');
 if ~isfolder(fw)
     report = struct('skipped',true);
     disp('test_firmware_match: khong co thu muc firmware (goi chi gom mo phong) -> bo qua.'); return;
