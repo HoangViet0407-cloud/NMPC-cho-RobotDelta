@@ -19,3 +19,6 @@ data/
 
 # ---- File tam cua Word / Office khi dang mo file ----
 ~$*
+
+# ---- Cache Python (tu sinh lai) ----
+__pycache__/

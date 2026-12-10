@@ -15,6 +15,7 @@
 | `firmware/Firmware NMPC cho Robot Delta/` | Firmware NUCLEO-F446RE (STM32CubeIDE): HOME, bộ giải NMPC nhúng, phát xung, nhật ký theo khung; kiểm thử trên máy tính trong `tests/` |
 | `cad/` | Mô hình CAD (STEP) của robot, phần cơ khí nhận lại từ phòng thí nghiệm |
 | `solieu_encoder/` | Số liệu encoder đo thử (một vòng hộp số, hai vòng động cơ theo hai chiều) |
+| `figures/` | Tập lệnh MATLAB vẽ lại 15 đồ thị của đồ án, kèm số liệu mô phỏng và số liệu đo trên robot ([hướng dẫn](figures/README.md)) |
 | `media/` | Ảnh, video mô phỏng và thực nghiệm |
 
 Phần dưới là ghi chép kỹ thuật trong quá trình phát triển; các mục có ghi ngày mô tả trạng thái tại thời điểm đó.
@@ -190,6 +191,7 @@ RobotDelta/
 │   ├── rd_startup.m            tự chạy khi mở project (kiểm tra môi trường, cài đặt máy)
 │   └── rd_root, rd_local, rd_checkenv, rd_addpath   hàm tiện ích
 ├── nmpc/                       NMPC acados (build, mô phỏng, kiểm tra nghiệm, đi đến điểm)
+├── figures/                    tập lệnh MATLAB vẽ lại 15 đồ thị của đồ án, kèm số liệu (xem figures/README.md)
 ├── firmware/
 │   ├── Firmware NMPC cho Robot Delta/            FIRMWARE CHÍNH: project STM32CubeIDE, 3 trục, HOME, NMPC nhúng
 │   └── stm32f446/              nguyên mẫu bare-metal cũ (đọc encoder, console), không phát triển tiếp
