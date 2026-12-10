@@ -25,7 +25,7 @@ JointTravel.upper_switch_deg = [11.65 11.00 13.15];   % 04/12/2026 (02/12 [13.75
                                                    % 30/11/2026 [14 14 14]; 27/11/2026 [14 22 14], truoc khi sua khop noi tay M2)
 
 % Gioi han DUOI co khi: goc canh tay cham mat ban/khung co dinh. [deg]
-% Do 04/12/2026 bang dien thoai tren mat tay (dao dong M1 52,2-52,6; M2 53,7-53,9; M3 54,7-54,9), de phang < 0,3 deg
+% Do 04/12/2026 bang dien thoai tren mat tay (dao dong M1 52,2-52,4; M2 53,7-53,9; M3 54,7-54,9), de phang < 0,3 deg
 % doc ca ba tay. Truoc do gia dinh 54 ca ba tay (27/11/2026).
 JointTravel.table_contact_deg = [52.3 53.8 54.8];
 

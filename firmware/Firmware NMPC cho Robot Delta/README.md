@@ -667,12 +667,12 @@ chỉnh 0 của ứng dụng ngay trên mặt đế (tấm bắt động cơ) s�
    Độ lặp của HOME: `m` sau HOME luôn in `edge_CNT=0` (mốc đã đặt lại) nên không so được giữa các lần. Cách đo: sau mỗi lần
    HOME, `s`, `d`, giữ bàn động hạ nhẹ về bàn, đọc `CNT` (= −quãng bàn ↔ công tắc, như 01/12), rồi `z`, `e`, `h` lần sau;
    hoặc chấm `@0,-8,z` lên cùng tờ giấy sau mỗi lần HOME (M3 lệch 1° → TCP dịch ≈ 4,6 mm).
-   **Kết quả 04/12/2026** (điện thoại hiệu chỉnh 0 trên mặt bàn, chưa có thanh tì): tay nằm bàn M1 52,2–52,6°, M2 53,7–53,9°,
+   **Kết quả 04/12/2026** (điện thoại hiệu chỉnh 0 trên mặt bàn, chưa có thanh tì): tay nằm bàn M1 52,2–52,4°, M2 53,7–53,9°,
    M3 54,7–54,9°; HOME ×4 M1 11,93/11,50/11,56/11,32°, M2 11,44/10,63/11,53/11,52°, M3 13,80/13,60/12,08/13,31°. Bàn − HOME
-   (TB) = 40,8 / 42,5 / 41,6° so với encoder 40,25 / 42,89 / 41,75° (+1,4 / −0,9 / −0,4%): tỉ số 10:1 hợp cả ba tay, giả
-   thuyết tỉ lệ của `q5` (M2 46,9°, M3 39,8°) bị loại. Lệch so với firmware giống nhau ở bàn và HOME (M1 −1,6 / −2,2°, M2
-   −0,2 / +0,2°, M3 +0,8 / +1,0°): đế nghiêng ≈ 1,6° (phía M1 cao hơn; đo dọc tay trên đế dự kiến M1 −1,5°, M2 +0,3°,
-   M3 +1,2°, dương khi đầu phía ngoài tay thấp hơn) hoặc CTHT thật 12,15 / 10,91 / 13,05° (TCP dịch ≈ (+4; −8; +1) mm, méo
+   (TB) = 40,7 / 42,5 / 41,6° so với encoder 40,25 / 42,89 / 41,75° (+1,2 / −0,9 / −0,4%): tỉ số 10:1 hợp cả ba tay, giả
+   thuyết tỉ lệ của `q5` (M2 46,9°, M3 39,8°) bị loại. Lệch so với firmware giống nhau ở bàn và HOME (M1 −1,7 / −2,2°, M2
+   −0,2 / +0,2°, M3 +0,8 / +1,0°): đế nghiêng ≈ 1,7° (phía M1 cao hơn; đo dọc tay trên đế dự kiến M1 −1,6°, M2 +0,3°,
+   M3 +1,2°, dương khi đầu phía ngoài tay thấp hơn) hoặc CTHT thật 12,05 / 10,91 / 13,05° (TCP dịch ≈ (+4; −8; +1) mm, méo
    lưới chỉ ~1%) → chưa sửa CTHT trước khi đo đế (sau đó đế đo phẳng < 0,3°: bàn 52,3 / 53,8 / 54,8° và `GROUP_HOME v4`, mục trên). Encoder cùng ngày (`z` lúc tay nằm bàn, `s`, `e`, `h`): quãng bàn → công
    tắc M1 4460 / 4464 CNT, M3 4620 / ≥ 4617 CNT ở hai lần HOME (01/12: 4473 / 4640) → HOME lặp ~0,05° trong một buổi,
    0,1–0,2° giữa các ngày; dao động 0,6–1,7° ở HOME của điện thoại là do cách đặt. Khi `e` lúc tay nằm bàn, trục động cơ
