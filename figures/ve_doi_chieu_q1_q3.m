@@ -61,7 +61,7 @@ title(ax, '(c) q3: nét chữ trên mặt phẳng xy');
 
 ve_thoi_gian(nexttile(tl, 205, [7 12]), s3, e3, T3, '(d) q3: lệch so với tham chiếu', 0.65, tvao, mau, xamd);
 
-lg = legend(ax, hc, {'Tham chiếu', 'TCP Simscape', 'TCP từ encoder', 'Đoạn nhấc bút', 'Hết đoạn vào khớp 2 s'}, ...
+lg = legend(ax, hc, {'Tham chiếu', 'TCP Simscape', 'TCP từ encoder', 'Đoạn nhấc bút', 'Hết 2 s đi tới tâm'}, ...
     'NumColumns', 3, 'Orientation', 'horizontal');
 lg.Layout.Tile = 'south';
 
@@ -103,7 +103,7 @@ function ve_thoi_gian(ax, s, e, T, tieude, ymax, tvao, mau, xamd)
 hold(ax, 'on');
 if e.t(end) < T - 0.05
     xregion(ax, e.t(end), T, 'FaceColor', [0.92 0.92 0.92], 'FaceAlpha', 1, 'Layer', 'bottom');
-    text(ax, (e.t(end) + T) / 2, ymax / 2, {'không có', 'log encoder'}, 'Rotation', 90, 'FontSize', 8, ...
+    text(ax, (e.t(end) + T) / 2, ymax / 2, {'không có', 'nhật ký'}, 'Rotation', 90, 'FontSize', 8, ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle');
     plot(ax, [e.t(end) T T e.t(end)], [ymax ymax 0 0], '-', 'Color', ax.XColor, 'LineWidth', ax.LineWidth, ...
         'Clipping', 'off');   % ve lai khung truc: vung xam che mat nua be day net

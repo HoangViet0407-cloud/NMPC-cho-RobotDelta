@@ -4,6 +4,7 @@ function tep = datn_luu(f, ten)
 %   Bo dung chu TeX cua MATLAB gian rong moi dau cach khi xuat anh raster (chu "x - x_0 (mm)" thanh
 %   "x  -  x0  (mm)"); truoc khi xuat, doi dau cach trong moi chu dung TeX sang dau cach khong ngat char(160):
 %   khoang cach ve dung nhu chu thuong ma van giu chi so duoi, chu nghieng, chu Hy Lap cua TeX.
+%   So tren truc do MATLAB tu ghi dung dau cham thap phan; doi sang dau phay nhu loi van cua do an.
 nbsp = char(160);
 for h = findall(f, '-property', 'Interpreter')'
     if ~strcmp(get(h, 'Interpreter'), 'tex'), continue; end
@@ -21,6 +22,17 @@ for ax = findall(f, '-property', 'TickLabelInterpreter')'
             if any(contains(cellstr(s), ' '))
                 set(ax, p{1}, strrep(cellstr(s), ' ', nbsp));
             end
+        end
+    end
+end
+drawnow;
+for ax = findall(f, 'Type', 'axes')'
+    for p = 'XY'
+        s = cellstr(get(ax, [p 'TickLabel']));
+        m = regexprep(s, '(\d)\.(\d)', '$1,$2');
+        if ~isequal(s, m)
+            assert(ax.([p 'Axis']).Exponent == 0, 'truc co he so 10^n: ghi nhan truc bang tay');
+            set(ax, [p 'Tick'], get(ax, [p 'Tick']), [p 'TickLabel'], m);
         end
     end
 end

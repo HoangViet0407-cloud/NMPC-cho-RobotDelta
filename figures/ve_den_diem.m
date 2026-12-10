@@ -1,7 +1,7 @@
-% Hinh "Mo phong luot tu HOME den (30; 0; -420) mm" cua do an.
+% Hinh "Mo phong luot den diem (30; 0; -420) mm" cua do an.
 % So lieu: so_lieu/mil_den_diem/point.json, bon luot nmpc_move_point ngay 13/11/2026 (mo hinh RobotDelta_NMPC: acados +
-% Simscape, cau hinh ban dau). Dung luot cuoi trong tep (point_20261113_231843_171): tu HOME den (30; 0; -420) mm, thoi
-% gian dat 2 s, nguong 0,5 mm va 0,5 deg/s, giu lien tuc 0,2 s. Ham rd_point_arrival_step ghi moi 10 ms: error_mm =
+% Simscape, cau hinh ban dau). Dung luot cuoi trong tep (point_20261113_231843_171): tu (0; 0; -431,35) den (30; 0; -420) mm,
+% thoi gian dat 2 s, nguong 0,5 mm va 0,5 deg/s, giu lien tuc 0,2 s. Ham rd_point_arrival_step ghi moi 10 ms: error_mm =
 % khoang cach TCP den dich, speed_deg_s = toc do lon nhat trong ba khop (goc khop mo phong), status 1 MOVING, 2 SETTLING
 % (sau thoi gian dat, bo dem giu chay khi ca hai nguong deu dat), 3 ARRIVED.
 % In ra: lan dau vao nguong vi tri, luc ca vi tri va toc do cung trong nguong, luc bo dem bat dau va luc bao ARRIVED.
@@ -29,8 +29,8 @@ hold(ax2, 'on');
 plot(ax2, t, v, '-', 'Color', mau(2, :));
 yline(ax2, nguongV, '--', '0,5°/s', 'LineWidth', 0.8, 'LabelHorizontalAlignment', 'left', ...
     'LabelVerticalAlignment', 'bottom');
-xline(ax2, 2, ':', 'Hết đoạn đặt', 'LineWidth', 0.8, 'LabelVerticalAlignment', 'top');
-xline(ax2, 2.2, ':', 'Đến điểm', 'LineWidth', 0.8, 'LabelVerticalAlignment', 'top', ...
+xline(ax2, 2, ':', 'Hết quỹ đạo', 'LineWidth', 0.8, 'LabelVerticalAlignment', 'top');
+xline(ax2, 2.2, ':', 'Báo ARRIVED', 'LineWidth', 0.8, 'LabelVerticalAlignment', 'top', ...
     'LabelHorizontalAlignment', 'left');
 xlim(ax2, [1.65 2.22]); ylim(ax2, [0 3]);
 ylabel(ax2, 'Tốc độ lớn nhất (°/s)');

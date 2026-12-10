@@ -25,7 +25,7 @@ Số hình theo bản đồ án tháng 12/2026. Tệp số liệu nằm trong `s
 | 2.6 | Ba biên dạng chuyển động chuẩn hóa | `ve_da_thuc.m` | Tính từ công thức |
 | 3.6 | Sai số theo thời gian và sai số đường đi (MIL) | `ve_duong_tron_saiso.m` | `mil_bam_duong/circle_*.csv` |
 | 3.7 | Mô phỏng lượt vẽ chữ UET | `ve_ve_chu_uet.m` | `mil_bam_duong/draw_*.csv` |
-| 3.8 | Mô phỏng lượt từ HOME đến (30; 0; −420) mm | `ve_den_diem.m` | `mil_den_diem/point.json` |
+| 3.8 | Mô phỏng lượt đến điểm (30; 0; −420) mm | `ve_den_diem.m` | `mil_den_diem/point.json` |
 | 3.9 | Tác động của trần mô-men trong MIL | `ve_gioi_han_momen_80.m` | `mil_tran_momen/*.csv` |
 | 4.1 | Hai cách lập lịch xung trong một khung | `ve_lap_lich_step.m` | Tính từ hai cách lập lịch xung |
 | 4.2 | Bộ giải nhúng và acados SQP-RTI trong vòng kín (SIL) | `ve_g5_acados.m` | `sil_acados/*.csv` |
